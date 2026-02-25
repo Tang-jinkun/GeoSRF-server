@@ -1,0 +1,71 @@
+server:
+  port: 8080
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 10GB
+      max-request-size: 10GB
+  datasource:
+    # 核心连接配置（根据实际数据库信息调整用户名/密码）
+    url: jdbc:postgresql://localhost:5432/geosrf
+    # 重点：如果报错是geosrf用户，需改为 username: geosrf，密码对应修改
+    username: postgres
+    password: postgres
+    # 补充PostgreSQL驱动（必须配置，否则无法加载驱动）
+    driver-class-name: org.postgresql.Driver
+    # 配置HikariCP连接池（默认连接池，优化连接性能）
+    hikari:
+      maximum-pool-size: 10       
+      connection-timeout: 30000    
+      idle-timeout: 600000        
+      max-lifetime: 1800000       
+  jpa:
+    hibernate:
+      ddl-auto: update            
+    properties:
+      hibernate:
+        format_sql: true          
+        dialect: org.hibernate.dialect.PostgreSQLDialect  
+        show_sql: true             
+    open-in-view: false          
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/geosrf}
+  jackson:
+    serialization:
+      WRITE_DATES_AS_TIMESTAMPS: false  
+
+# JWT配置（建议生产环境通过环境变量GEOSRF_JWT_SECRET注入密钥）
+jwt:
+  secret: ${GEOSRF_JWT_SECRET:geosrf-jwt-secret-2026-02-15-87987d987s89d7s98f7s98df7s98f7sd98f7}
+  expiration: 86400000  
+
+# CORS跨域配置（补充完整的CORS配置，仅允许指定源）
+cors:
+  allowed-origins: http://localhost:3000
+  allowed-methods: GET,POST,PUT,DELETE,OPTIONS  
+  allowed-headers: "*"                            
+  allow-credentials: true                       
+
+# MinIO Configuration
+minio:
+  endpoint: http://localhost:9000
+  access-key: minioadmin
+  secret-key: minioadmin
+  bucket-name: geosrf-assets
+
+storage:
+  type: minio
+
+# RAG / Knowledge service (Konwledge, port 8000)
+python:
+  service:
+    url: http://localhost:8000
+python-service:
+  url: http://localhost:8000
+
+# InVEST runner service (GeoSRF-invest, port 8001)
+invest:
+  service:
+    url: http://localhost:8001

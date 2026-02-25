@@ -1,0 +1,1002 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "InVEST 21 Model Strict Schema",
+  "type": "object",
+  "required": [
+    "model_name",
+    "args"
+  ],
+  "properties": {
+    "model_name": {
+      "type": "string",
+      "enum": [
+        "Annual Water Yield",
+        "Carbon Storage and Sequestration",
+        "Coastal Blue Carbon",
+        "Coastal Blue Carbon Preprocessor",
+        "Coastal Vulnerability",
+        "Crop Production Percentile",
+        "Crop Production Regression",
+        "DelineateIt",
+        "Forest Carbon Edge Effect",
+        "Habitat Quality",
+        "Habitat Risk Assessment",
+        "Nutrient Delivery Ratio",
+        "Sediment Delivery Ratio",
+        "Seasonal Water Yield",
+        "Scenic Quality",
+        "Urban Cooling",
+        "Urban Flood Risk Mitigation",
+        "Urban Stormwater Retention",
+        "Urban Nature Access",
+        "Wave Energy Production",
+        "Wind Energy Production"
+      ]
+    },
+    "args": {
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "model_name": {
+            "const": "Annual Water Yield"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "args": {
+            "type": "object",
+            "required": [
+              "workspace_dir",
+              "lulc_path",
+              "precipitation_path",
+              "eto_path",
+              "pawc_path",
+              "depth_to_root_rest_layer_path",
+              "watersheds_path",
+              "biophysical_table_path",
+              "seasonality_constant"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "workspace_dir": {
+                "type": "string"
+              },
+              "results_suffix": {
+                "type": "string"
+              },
+              "n_workers": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "lulc_path": {
+                "type": "string"
+              },
+              "precipitation_path": {
+                "type": "string"
+              },
+              "eto_path": {
+                "type": "string"
+              },
+              "pawc_path": {
+                "type": "string"
+              },
+              "depth_to_root_rest_layer_path": {
+                "type": "string"
+              },
+              "watersheds_path": {
+                "type": "string"
+              },
+              "biophysical_table_path": {
+                "type": "string"
+              },
+              "seasonality_constant": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "model_name": {
+            "const": "Carbon Storage and Sequestration"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "args": {
+            "type": "object",
+            "required": [
+              "workspace_dir",
+              "lulc_bas_path",
+              "carbon_pools_path"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "workspace_dir": {
+                "type": "string"
+              },
+              "results_suffix": {
+                "type": "string"
+              },
+              "n_workers": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "lulc_bas_path": {
+                "type": "string"
+              },
+              "carbon_pools_path": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "model_name": {
+            "const": "Coastal Blue Carbon"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "args": {
+            "type": "object",
+            "required": [
+              "workspace_dir",
+              "landcover_snapshot_csv",
+              "analysis_year",
+              "biophysical_table_path",
+              "landcover_transitions_table"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "workspace_dir": {
+                "type": "string"
+              },
+              "results_suffix": {
+                "type": "string"
+              },
+              "n_workers": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "landcover_snapshot_csv": {
+                "type": "string"
+              },
+              "analysis_year": {
+                "type": "integer"
+              },
+              "biophysical_table_path": {
+                "type": "string"
+              },
+              "landcover_transitions_table": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "model_name": {
+            "const": "Coastal Blue Carbon Preprocessor"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "args": {
+            "type": "object",
+            "required": [
+              "workspace_dir",
+              "lulc_lookup_table_path",
+              "landcover_csv_path"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "workspace_dir": {
+                "type": "string"
+              },
+              "results_suffix": {
+                "type": "string"
+              },
+              "n_workers": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "lulc_lookup_table_path": {
+                "type": "string"
+              },
+              "landcover_csv_path": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "model_name": {
+            "const": "Coastal Vulnerability"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "args": {
+            "type": "object",
+            "required": [
+              "workspace_dir",
+              "aoi_vector_path",
+              "landmass_vector_path",
+              "bathymetry_raster_path",
+              "dem_path",
+              "habitat_table_path"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "workspace_dir": {
+                "type": "string"
+              },
+              "results_suffix": {
+                "type": "string"
+              },
+              "n_workers": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "aoi_vector_path": {
+                "type": "string"
+              },
+              "landmass_vector_path": {
+                "type": "string"
+              },
+              "bathymetry_raster_path": {
+                "type": "string"
+              },
+              "dem_path": {
+                "type": "string"
+              },
+              "habitat_table_path": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "model_name": {
+            "const": "Crop Production Percentile"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "args": {
+            "type": "object",
+            "required": [
+              "workspace_dir",
+              "landcover_raster_path",
+              "landcover_to_crop_table_path",
+              "percentile_yield_csv_table",
+              "climate_bin_raster_table",
+              "observed_yield_raster_table"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "workspace_dir": {
+                "type": "string"
+              },
+              "results_suffix": {
+                "type": "string"
+              },
+              "n_workers": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "landcover_raster_path": {
+                "type": "string"
+              },
+              "landcover_to_crop_table_path": {
+                "type": "string"
+              },
+              "percentile_yield_csv_table": {
+                "type": "string"
+              },
+              "climate_bin_raster_table": {
+                "type": "string"
+              },
+              "observed_yield_raster_table": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "model_name": {
+            "const": "Crop Production Regression"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "args": {
+            "type": "object",
+            "required": [
+              "workspace_dir",
+              "landcover_raster_path",
+              "landcover_to_crop_table_path",
+              "fertilization_rate_table_path",
+              "regression_yield_csv_table"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "workspace_dir": {
+                "type": "string"
+              },
+              "results_suffix": {
+                "type": "string"
+              },
+              "n_workers": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "landcover_raster_path": {
+                "type": "string"
+              },
+              "landcover_to_crop_table_path": {
+                "type": "string"
+              },
+              "fertilization_rate_table_path": {
+                "type": "string"
+              },
+              "regression_yield_csv_table": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "model_name": {
+            "const": "DelineateIt"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "args": {
+            "type": "object",
+            "required": [
+              "workspace_dir",
+              "dem_path",
+              "outlet_vector_path",
+              "flow_threshold"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "workspace_dir": {
+                "type": "string"
+              },
+              "results_suffix": {
+                "type": "string"
+              },
+              "n_workers": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "dem_path": {
+                "type": "string"
+              },
+              "outlet_vector_path": {
+                "type": "string"
+              },
+              "flow_threshold": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "model_name": {
+            "const": "Forest Carbon Edge Effect"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "args": {
+            "type": "object",
+            "required": [
+              "workspace_dir",
+              "lulc_raster_path",
+              "biophysical_table_path",
+              "aoi_vector_path"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "workspace_dir": {
+                "type": "string"
+              },
+              "results_suffix": {
+                "type": "string"
+              },
+              "n_workers": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "lulc_raster_path": {
+                "type": "string"
+              },
+              "biophysical_table_path": {
+                "type": "string"
+              },
+              "aoi_vector_path": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "model_name": {
+            "const": "Habitat Quality"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "args": {
+            "type": "object",
+            "required": [
+              "workspace_dir",
+              "lulc_cur_path",
+              "threats_table_path",
+              "sensitivity_table_path"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "workspace_dir": {
+                "type": "string"
+              },
+              "results_suffix": {
+                "type": "string"
+              },
+              "n_workers": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "lulc_cur_path": {
+                "type": "string"
+              },
+              "threats_table_path": {
+                "type": "string"
+              },
+              "sensitivity_table_path": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "model_name": {
+            "const": "Habitat Risk Assessment"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "args": {
+            "type": "object",
+            "required": [
+              "workspace_dir",
+              "exposure_csv_path",
+              "consequence_csv_path",
+              "ecosystems_vector_path",
+              "stressors_vector_path"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "workspace_dir": {
+                "type": "string"
+              },
+              "results_suffix": {
+                "type": "string"
+              },
+              "n_workers": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "exposure_csv_path": {
+                "type": "string"
+              },
+              "consequence_csv_path": {
+                "type": "string"
+              },
+              "ecosystems_vector_path": {
+                "type": "string"
+              },
+              "stressors_vector_path": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "model_name": {
+            "const": "Nutrient Delivery Ratio"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "args": {
+            "type": "object",
+            "required": [
+              "workspace_dir",
+              "dem_path",
+              "lulc_path",
+              "biophysical_table_path",
+              "watersheds_path"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "workspace_dir": {
+                "type": "string"
+              },
+              "results_suffix": {
+                "type": "string"
+              },
+              "n_workers": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "dem_path": {
+                "type": "string"
+              },
+              "lulc_path": {
+                "type": "string"
+              },
+              "biophysical_table_path": {
+                "type": "string"
+              },
+              "watersheds_path": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "model_name": {
+            "const": "Sediment Delivery Ratio"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "args": {
+            "type": "object",
+            "required": [
+              "workspace_dir",
+              "dem_path",
+              "erosivity_path",
+              "erodibility_path",
+              "lulc_path",
+              "watersheds_path"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "workspace_dir": {
+                "type": "string"
+              },
+              "results_suffix": {
+                "type": "string"
+              },
+              "n_workers": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "dem_path": {
+                "type": "string"
+              },
+              "erosivity_path": {
+                "type": "string"
+              },
+              "erodibility_path": {
+                "type": "string"
+              },
+              "lulc_path": {
+                "type": "string"
+              },
+              "watersheds_path": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "model_name": {
+            "const": "Seasonal Water Yield"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "args": {
+            "type": "object",
+            "required": [
+              "workspace_dir",
+              "lulc_path",
+              "monthly_precip_path",
+              "monthly_eto_path",
+              "dem_path"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "workspace_dir": {
+                "type": "string"
+              },
+              "results_suffix": {
+                "type": "string"
+              },
+              "n_workers": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "lulc_path": {
+                "type": "string"
+              },
+              "monthly_precip_path": {
+                "type": "string"
+              },
+              "monthly_eto_path": {
+                "type": "string"
+              },
+              "dem_path": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "model_name": {
+            "const": "Scenic Quality"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "args": {
+            "type": "object",
+            "required": [
+              "workspace_dir",
+              "dem_path",
+              "aoi_path"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "workspace_dir": {
+                "type": "string"
+              },
+              "results_suffix": {
+                "type": "string"
+              },
+              "n_workers": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "dem_path": {
+                "type": "string"
+              },
+              "aoi_path": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "model_name": {
+            "const": "Urban Cooling"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "args": {
+            "type": "object",
+            "required": [
+              "workspace_dir",
+              "lulc_raster_path",
+              "ref_eto_raster_path",
+              "biophysical_table_path"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "workspace_dir": {
+                "type": "string"
+              },
+              "results_suffix": {
+                "type": "string"
+              },
+              "n_workers": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "lulc_raster_path": {
+                "type": "string"
+              },
+              "ref_eto_raster_path": {
+                "type": "string"
+              },
+              "biophysical_table_path": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "model_name": {
+            "const": "Urban Flood Risk Mitigation"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "args": {
+            "type": "object",
+            "required": [
+              "workspace_dir",
+              "lulc_path",
+              "soil_group_path",
+              "precipitation_path"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "workspace_dir": {
+                "type": "string"
+              },
+              "results_suffix": {
+                "type": "string"
+              },
+              "n_workers": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "lulc_path": {
+                "type": "string"
+              },
+              "soil_group_path": {
+                "type": "string"
+              },
+              "precipitation_path": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "model_name": {
+            "const": "Urban Stormwater Retention"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "args": {
+            "type": "object",
+            "required": [
+              "workspace_dir",
+              "lulc_path",
+              "soil_group_path"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "workspace_dir": {
+                "type": "string"
+              },
+              "results_suffix": {
+                "type": "string"
+              },
+              "n_workers": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "lulc_path": {
+                "type": "string"
+              },
+              "soil_group_path": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "model_name": {
+            "const": "Urban Nature Access"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "args": {
+            "type": "object",
+            "required": [
+              "workspace_dir",
+              "lulc_path",
+              "population_raster_path"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "workspace_dir": {
+                "type": "string"
+              },
+              "results_suffix": {
+                "type": "string"
+              },
+              "n_workers": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "lulc_path": {
+                "type": "string"
+              },
+              "population_raster_path": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "model_name": {
+            "const": "Wave Energy Production"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "args": {
+            "type": "object",
+            "required": [
+              "workspace_dir",
+              "wave_data_path",
+              "aoi_vector_path"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "workspace_dir": {
+                "type": "string"
+              },
+              "results_suffix": {
+                "type": "string"
+              },
+              "n_workers": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "wave_data_path": {
+                "type": "string"
+              },
+              "aoi_vector_path": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "model_name": {
+            "const": "Wind Energy Production"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "args": {
+            "type": "object",
+            "required": [
+              "workspace_dir",
+              "wind_data_path",
+              "aoi_vector_path"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "workspace_dir": {
+                "type": "string"
+              },
+              "results_suffix": {
+                "type": "string"
+              },
+              "n_workers": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "wind_data_path": {
+                "type": "string"
+              },
+              "aoi_vector_path": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
